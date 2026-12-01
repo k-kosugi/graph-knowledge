@@ -1,0 +1,266 @@
+{
+    "@context": {
+        "owl": "http://www.w3.org/2002/07/owl#",
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+        "xsd": "http://www.w3.org/2001/XMLSchema#"
+    },
+    "@graph": [
+        {
+            "@id": "https://schema.search.azure.com/entities#",
+            "@type": "owl:Ontology",
+            "owl:versionInfo": "1"
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#Claim",
+            "@type": "owl:Class",
+            "rdfs:comment": "特許請求の範囲の請求項。名前は「請求項N」とする。",
+            "rdfs:label": "Claim"
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#Classification",
+            "@type": "owl:Class",
+            "rdfs:comment": "国際特許分類（IPC）。例: H01M 4/134。",
+            "rdfs:label": "Classification"
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#Condition",
+            "@type": "owl:Class",
+            "rdfs:comment": "材料や製品に課される数値条件・構造条件。例: 平均粒子径50〜500nm、含有量0.1〜5質量%。",
+            "rdfs:label": "Condition"
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#Example",
+            "@type": "owl:Class",
+            "rdfs:comment": "実施例、比較例、合成例。",
+            "rdfs:label": "Example"
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#Material",
+            "@type": "owl:Class",
+            "rdfs:comment": "材料・成分。樹脂、活物質、導電材、バインダー、溶媒、単量体など。",
+            "rdfs:label": "Material"
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#Organization",
+            "@type": "owl:Class",
+            "rdfs:comment": "出願人などの組織。",
+            "rdfs:label": "Organization"
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#Patent",
+            "@type": "owl:Class",
+            "rdfs:comment": "特許公報。公開番号・特許番号・国際公開番号（例: 特開2026-185808、特許第7194860号、国際公開第2020/234586号）で識別する。引用された特許も同じクラスで表す。",
+            "rdfs:label": "Patent"
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#Person",
+            "@type": "owl:Class",
+            "rdfs:comment": "発明者。",
+            "rdfs:label": "Person"
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#Product",
+            "@type": "owl:Class",
+            "rdfs:comment": "発明の対象物。組成物、電極（負極）、電池、部材（負極材層など）。",
+            "rdfs:label": "Product"
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#Property",
+            "@type": "owl:Class",
+            "rdfs:comment": "特性・効果。例: 分散性、密着性、初回充放電効率、容量維持率。",
+            "rdfs:label": "Property"
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#assignedTo",
+            "@type": "owl:ObjectProperty",
+            "rdfs:comment": "特許の出願人。",
+            "rdfs:domain": {
+                "@id": "https://schema.search.azure.com/entities#Patent"
+            },
+            "rdfs:label": "assignedTo",
+            "rdfs:range": {
+                "@id": "https://schema.search.azure.com/entities#Organization"
+            }
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#cites",
+            "@type": "owl:ObjectProperty",
+            "rdfs:comment": "特許が先行技術文献として引用・言及する特許。",
+            "rdfs:domain": {
+                "@id": "https://schema.search.azure.com/entities#Patent"
+            },
+            "rdfs:label": "cites",
+            "rdfs:range": {
+                "@id": "https://schema.search.azure.com/entities#Patent"
+            }
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#claimsProduct",
+            "@type": "owl:ObjectProperty",
+            "rdfs:comment": "請求項が権利範囲として定める対象物。",
+            "rdfs:domain": {
+                "@id": "https://schema.search.azure.com/entities#Claim"
+            },
+            "rdfs:label": "claimsProduct",
+            "rdfs:range": {
+                "@id": "https://schema.search.azure.com/entities#Product"
+            }
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#classifiedAs",
+            "@type": "owl:ObjectProperty",
+            "rdfs:comment": "特許に付与された国際特許分類。",
+            "rdfs:domain": {
+                "@id": "https://schema.search.azure.com/entities#Patent"
+            },
+            "rdfs:label": "classifiedAs",
+            "rdfs:range": {
+                "@id": "https://schema.search.azure.com/entities#Classification"
+            }
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#comprises",
+            "@type": "owl:ObjectProperty",
+            "rdfs:comment": "製品が別の製品（部材）を備える。例: 二次電池は負極を備える。",
+            "rdfs:domain": {
+                "@id": "https://schema.search.azure.com/entities#Product"
+            },
+            "rdfs:label": "comprises",
+            "rdfs:range": {
+                "@id": "https://schema.search.azure.com/entities#Product"
+            }
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#containsMaterial",
+            "@type": "owl:ObjectProperty",
+            "rdfs:comment": "製品が含有・使用する材料。",
+            "rdfs:domain": {
+                "@id": "https://schema.search.azure.com/entities#Product"
+            },
+            "rdfs:label": "containsMaterial",
+            "rdfs:range": {
+                "@id": "https://schema.search.azure.com/entities#Material"
+            }
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#dependsOnClaim",
+            "@type": "owl:ObjectProperty",
+            "rdfs:comment": "従属請求項が引用する請求項。",
+            "rdfs:domain": {
+                "@id": "https://schema.search.azure.com/entities#Claim"
+            },
+            "rdfs:label": "dependsOnClaim",
+            "rdfs:range": {
+                "@id": "https://schema.search.azure.com/entities#Claim"
+            }
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#formedFrom",
+            "@type": "owl:ObjectProperty",
+            "rdfs:comment": "製品が別の製品（組成物）から形成される。例: 負極材層は負極形成用組成物から形成される。",
+            "rdfs:domain": {
+                "@id": "https://schema.search.azure.com/entities#Product"
+            },
+            "rdfs:label": "formedFrom",
+            "rdfs:range": {
+                "@id": "https://schema.search.azure.com/entities#Product"
+            }
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#hasClaim",
+            "@type": "owl:ObjectProperty",
+            "rdfs:comment": "特許がその請求項を持つ。",
+            "rdfs:domain": {
+                "@id": "https://schema.search.azure.com/entities#Patent"
+            },
+            "rdfs:label": "hasClaim",
+            "rdfs:range": {
+                "@id": "https://schema.search.azure.com/entities#Claim"
+            }
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#hasCondition",
+            "@type": "owl:ObjectProperty",
+            "rdfs:comment": "材料に課される数値条件・構造条件。",
+            "rdfs:domain": {
+                "@id": "https://schema.search.azure.com/entities#Material"
+            },
+            "rdfs:label": "hasCondition",
+            "rdfs:range": {
+                "@id": "https://schema.search.azure.com/entities#Condition"
+            }
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#hasExample",
+            "@type": "owl:ObjectProperty",
+            "rdfs:comment": "特許が実施例・比較例・合成例を持つ。",
+            "rdfs:domain": {
+                "@id": "https://schema.search.azure.com/entities#Patent"
+            },
+            "rdfs:label": "hasExample",
+            "rdfs:range": {
+                "@id": "https://schema.search.azure.com/entities#Example"
+            }
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#improvesProperty",
+            "@type": "owl:ObjectProperty",
+            "rdfs:comment": "材料が向上させる特性。",
+            "rdfs:domain": {
+                "@id": "https://schema.search.azure.com/entities#Material"
+            },
+            "rdfs:label": "improvesProperty",
+            "rdfs:range": {
+                "@id": "https://schema.search.azure.com/entities#Property"
+            }
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#inventedBy",
+            "@type": "owl:ObjectProperty",
+            "rdfs:comment": "特許の発明者。",
+            "rdfs:domain": {
+                "@id": "https://schema.search.azure.com/entities#Patent"
+            },
+            "rdfs:label": "inventedBy",
+            "rdfs:range": {
+                "@id": "https://schema.search.azure.com/entities#Person"
+            }
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#producesProduct",
+            "@type": "owl:ObjectProperty",
+            "rdfs:comment": "実施例で作製した製品。",
+            "rdfs:domain": {
+                "@id": "https://schema.search.azure.com/entities#Example"
+            },
+            "rdfs:label": "producesProduct",
+            "rdfs:range": {
+                "@id": "https://schema.search.azure.com/entities#Product"
+            }
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#providesEffect",
+            "@type": "owl:ObjectProperty",
+            "rdfs:comment": "製品が奏する特性・効果。",
+            "rdfs:domain": {
+                "@id": "https://schema.search.azure.com/entities#Product"
+            },
+            "rdfs:label": "providesEffect",
+            "rdfs:range": {
+                "@id": "https://schema.search.azure.com/entities#Property"
+            }
+        },
+        {
+            "@id": "https://schema.search.azure.com/entities#usesMaterial",
+            "@type": "owl:ObjectProperty",
+            "rdfs:comment": "実施例で使用した材料。",
+            "rdfs:domain": {
+                "@id": "https://schema.search.azure.com/entities#Example"
+            },
+            "rdfs:label": "usesMaterial",
+            "rdfs:range": {
+                "@id": "https://schema.search.azure.com/entities#Material"
+            }
+        }
+    ]
+}
